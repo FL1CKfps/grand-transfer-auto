@@ -1,0 +1,14 @@
+obj/
+dist/
+*.log
+*.partial
+*.*-partial*
+parts.txt
+locations.txt
+History/
+*.rar
+.vs/
+SmokeBuild.ps1
+Probe.cs
+
+

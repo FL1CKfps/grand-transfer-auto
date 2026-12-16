@@ -1,0 +1,10 @@
+https://github.com/isaac-btw/AmericasLauncher/releases/download/v3.4.4/AmericasLauncher-v3.4.4-win-x64.zip|4f732a6c6fc14a3a3619a5959934e9b52edbf56462ae9415161df0f0dc6e35d7
+https://github.com/dazacode/vilauncher/releases/download/v2.5.1/VILauncher.exe|1c3171af0308a5d2e15971a43c95ee9ddbce1046896558eae4fcf4efaeef4ed2
+https://github.com/LuckyHead11/ViceLauncher/releases/download/v2.5.0/ViceLauncher-2.5.0-portable-win-x64.zip|5e414edd804fe5e32a5a37443cb97a2ed9e52d648681d7dce8be0e5a5112f270
+https://github.com/Keel62155/Classy/releases/download/2.0.1c/Classy.2.0.1.zip|1bddef3a797da863d234cf8026d76c8e55dfb9776c61713c0f8c3a1fb708b8d7
+https://github.com/femurfracture/Ignition/releases/download/v1.15.2/Ignition-1.15.2-win64.zip|55a688b0b838f805a54d456433ab75136f87e42b86cbb1456f7a41d679543bad
+https://github.com/tshadofr/Leila/releases/download/v2.1.0/Leila.exe|fa65557ef146d87bf2ab5327ec17a4d207d3195fc14a0ec2b1448bcbb0abb8a8
+https://github.com/RParagon/Launcher-do-rafa/releases/download/launcher-v4.5.21/LauncherDoRafa.exe|733a4bbc311ac2a26faedc4a045d37b48ebfa73fb765dbc51195b6bb64fb8bf6
+https://github.com/kadiratesdev/larp-launcher/releases/download/v1.16.6/Larp-Launcher.exe|a7246f0bda6baedf6c25df07eece5bfbb793fafd955ac1310f92e21397353320
+https://github.com/skuza-oss/vodka/releases/download/v0.7.6/vodka-win64.zip|7424562edf1573cb1d5254295c37c36cba9babbf3b1a753a00c5515a9a706b72
+https://github.com/zortos293/XSEmu/releases/download/v0.7.8/XSEmuLauncher-windows.zip|ed893d2483bc7e72ebc96373c311de5caaaa60f5f7ce496c0c02e9de83bbb49b
