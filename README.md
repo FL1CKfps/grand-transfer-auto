@@ -1,10 +1,22 @@
 # Grand Transfer Auto
 
-A portable Windows x64 manager for sequential multipart RAR downloads with a built-in queue. Keep archives on one drive and extract on another.
+[![README hits](https://hits.sh/github.com/FL1CKfps/grand-transfer-auto.svg?label=README%20hits&color=9d4edd)](https://hits.sh/github.com/FL1CKfps/grand-transfer-auto/)
+[![Release downloads](https://img.shields.io/github/downloads/FL1CKfps/grand-transfer-auto/total)](https://github.com/FL1CKfps/grand-transfer-auto/releases)
+[![GitHub stars](https://img.shields.io/github/stars/FL1CKfps/grand-transfer-auto)](https://github.com/FL1CKfps/grand-transfer-auto/stargazers)
+[![Latest release](https://img.shields.io/github/v/release/FL1CKfps/grand-transfer-auto)](https://github.com/FL1CKfps/grand-transfer-auto/releases/latest)
+
+A portable **Windows 10 and 11 download manager** for multipart RAR archives. Download one volume at a time, pause and resume across restarts, then extract the full set automatically. Save archives on one drive and unpack on another.
 
 **[Download the Windows EXE](https://github.com/FL1CKfps/grand-transfer-auto/releases/download/v1.3.1/GrandTransferAuto-1.3.1.exe)** · [Release notes and SHA-256](https://github.com/FL1CKfps/grand-transfer-auto/releases/latest)
 
 ![Transfer dashboard with speed history and per-volume progress](dashboard.png)
+
+## What's included
+
+- **Resumable file downloads** using HTTP range requests and ETag checks, with automatic retries on interrupted transfers.
+- **Live progress** with a speed graph, estimated time remaining, current file percentage and an overall download queue.
+- **Automatic RAR extraction** with UnRAR progress, integrity checks and a clear safe-to-close message.
+- **Local download history** and separate archive and output folders, plus a Windows game launcher directory.
 
 ## Local history
 
@@ -41,6 +53,10 @@ Selecting a package downloads a pinned Windows release into a separate folder un
 
 - [VODKA](https://github.com/skuza-oss/vodka) uses the upstream portable package. Keep its two executables together outside your game directory. Choose your game folder on Play and check Runtimes.
 - [XSEmu](https://github.com/zortos293/XSEmu) preserves its original `XSEmuLauncher/bin` layout. Add your own game folder in the launcher.
+
+### Repository activity
+
+The README hits badge counts requests for a [Hits](https://hits.sh/about/) image. Caches, bots and repeat visits affect this count. It does not measure unique people. The downloads badge counts GitHub release assets. Maintainers can see [GitHub traffic and unique visitors](https://github.com/FL1CKfps/grand-transfer-auto/graphs/traffic). These badges run only on the repository page. The desktop app has no analytics.
 
 ### Build and test
 
