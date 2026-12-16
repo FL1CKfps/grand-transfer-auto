@@ -1,6 +1,6 @@
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
-$exe=(Resolve-Path dist/GrandTransferAuto-1.3.1.exe).Path
+$exe=(Resolve-Path dist/GrandTransferAuto-1.3.2.exe).Path
 $folder=New-Item -ItemType Directory -Path "obj/test-$([guid]::NewGuid())"
 1..76 | ForEach-Object {'https://fuckingfast.co/{0:D12}#Sample.part{0:D2}.rar' -f $_}|Set-Content "$folder\parts.txt" -Encoding ascii
 $names=Get-Content "$folder\parts.txt" | ForEach-Object {($_ -split '#')[1]}

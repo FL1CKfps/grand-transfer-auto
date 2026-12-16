@@ -104,6 +104,7 @@ partial class QueueWindow {
     }
     public QueueWindow(){
         Text=title;
+        Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         BackColor=Color.FromArgb(19,19,33);
         ForeColor=Color.White;
         Font=Face(15,false);
@@ -114,9 +115,13 @@ partial class QueueWindow {
         InitDashboard();
         Controls.Add(setup);setup.BringToFront();
         setup.Paint+=Skyline;
-        Caption("T R A N S F E R      +      W I N D O W S",22,13,pink,true);
-        Caption(title,43,37,Color.White,true);
-        Caption("Multipart RAR downloader   /   Windows x64",104,16,Color.White);
+        using(var stream=typeof(QueueWindow).Assembly.GetManifestResourceStream("app.ico"))
+        using(var mark=new Icon(stream,96,96)){
+            setup.Controls.Add(new PictureBox{Image=mark.ToBitmap(),BackColor=Color.Transparent,
+                Location=new Point(32,34),Size=new Size(88,88),SizeMode=PictureBoxSizeMode.Zoom});
+        }
+        Caption(title,40,32,Color.White,true).Left=134;
+        Caption("RAR downloader   /   Windows x64",90,15,Color.White).Left=136;
         var listLabel=Caption("76 parts ready",174,15,muted);
         var defaults=ActionButton("Default queue",248,162,173);
         defaults.Click+=delegate{

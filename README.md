@@ -1,3 +1,5 @@
+<img src="logo.png" align="right" width="98" alt="Grand Transfer Auto logo">
+
 # Grand Transfer Auto
 
 [![README hits](https://hits.sh/github.com/FL1CKfps/grand-transfer-auto.svg?label=README%20hits&color=9d4edd)](https://hits.sh/github.com/FL1CKfps/grand-transfer-auto/)
@@ -7,7 +9,7 @@
 
 A portable **Windows 10 and 11 download manager** for multipart RAR archives. Download one volume at a time, pause and resume across restarts, then extract the full set automatically. Save archives on one drive and unpack on another.
 
-**[Download the Windows EXE](https://github.com/FL1CKfps/grand-transfer-auto/releases/download/v1.3.1/GrandTransferAuto-1.3.1.exe)** · [Release notes and SHA-256](https://github.com/FL1CKfps/grand-transfer-auto/releases/latest)
+**[Download the Windows EXE](https://github.com/FL1CKfps/grand-transfer-auto/releases/download/v1.3.2/GrandTransferAuto-1.3.2.exe)** · [Release notes and SHA-256](https://github.com/FL1CKfps/grand-transfer-auto/releases/latest)
 
 ![Transfer dashboard with speed history and per-volume progress](dashboard.png)
 
