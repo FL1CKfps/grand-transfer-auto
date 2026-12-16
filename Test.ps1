@@ -1,6 +1,7 @@
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
-$exe=(Resolve-Path dist/GrandTransferAuto-1.3.2.exe).Path
+& .\Build.ps1 -Tests
+$exe=(Resolve-Path obj/Checks.exe).Path
 $folder=New-Item -ItemType Directory -Path "obj/test-$([guid]::NewGuid())"
 1..76 | ForEach-Object {'https://fuckingfast.co/{0:D12}#Sample.part{0:D2}.rar' -f $_}|Set-Content "$folder\parts.txt" -Encoding ascii
 $names=Get-Content "$folder\parts.txt" | ForEach-Object {($_ -split '#')[1]}
@@ -18,9 +19,14 @@ try {
         New-Item -ItemType HardLink -Path $name -Target "$folder\stub" | Out-Null
     }
     & $exe --test "$folder\test.part1.rar" | Out-Null
-    if($LASTEXITCODE -or (Get-FileHash sample.bin).Hash -ne (Get-FileHash test-output/sample.bin).Hash){throw 'Test failed'}
-    'PASS: history restored at part 51 with 123456 bytes, progress verified, three-volume extraction and SHA-256 comparison'
+    if($LASTEXITCODE){Get-Content failure.log; throw 'Checks failed'}
+    if( (Get-FileHash sample.bin).Hash -ne (Get-FileHash test-output/sample.bin).Hash){throw 'Test failed'}
+    'PASS: history restored at part 51 with 123456 bytes, progress verified, three-volume extraction and SHA-256 comparison, setup integrity, scoped cleanup, game detection, window embed/detach and cancellation'
 }finally{
     if(Test-Path stub){$stub=[IO.File]::OpenWrite("$folder\stub");$stub.SetLength(0);$stub.Dispose()}
     Pop-Location
 }
+
+
+
+

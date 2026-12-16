@@ -9,7 +9,7 @@
 
 A portable **Windows 10 and 11 download manager** for multipart RAR archives. Download one volume at a time, pause and resume across restarts, then extract the full set automatically. Save archives on one drive and unpack on another.
 
-**[Download the Windows EXE](https://github.com/FL1CKfps/grand-transfer-auto/releases/download/v1.3.2/GrandTransferAuto-1.3.2.exe)** · [Release notes and SHA-256](https://github.com/FL1CKfps/grand-transfer-auto/releases/latest)
+**[Download the Windows EXE](https://github.com/FL1CKfps/grand-transfer-auto/releases/download/v1.4.0/GrandTransferAuto-1.4.0.exe)** · [Release notes and SHA-256](https://github.com/FL1CKfps/grand-transfer-auto/releases/latest)
 
 ![Transfer dashboard with speed history and per-volume progress](dashboard.png)
 
@@ -32,7 +32,7 @@ These local files contain URLs and paths in plain text. Keep them private. The p
 
 1. Use Windows x64 with .NET Framework 4.8, [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) and current [WinRAR](https://www.rarlab.com/download.htm) installed under `C:\Program Files\WinRAR`.
 2. The **Default queue** has 76 parts ready to go. **Import links** is optional and reads a local text file with one URL per line. Use only files you have permission to download.
-3. Choose the parts folder and an extraction parent. The app creates a new `Extracted` directory and keeps the archives. Disk checks are estimates. Compressed archives can expand beyond the estimate.
+3. Choose the parts folder and an extraction parent. The app creates a new `Extracted` directory and keeps the archives until you choose cleanup. Disk checks are estimates. Compressed archives can expand beyond the estimate.
 4. Start the transfer. If the host requires interaction, select **Verify**. Otherwise the browser stays hidden.
 
 ![Setup](preview.png)
@@ -47,11 +47,23 @@ Keep partial files and their metadata together. Resume requires matching HTTP ra
 
 **Keep the window open through extraction.** The percentage comes from UnRAR. The app waits for successful verification and folder finalization before displaying 100%. A failed extraction can leave a working directory.
 
-![Extraction progress and optional Windows packages](launchers.png)
+![Archive extraction](extraction.png)
+
+### Installation
+
+Extraction produces installer files for the default queue. The app looks for one setup.exe beside the data files and checks the supplied MD5 list. These checks can detect damaged files, but cannot establish trust in the installer or the data. **Free archive space** permanently removes only the matching volumes after verification. Keep the extracted files until you have checked the installation.
+
+Copy the suggested destination on the archive drive into Setup. Allow about 209 GiB plus temporary space. The system drive may also need free space. **Review and launch Setup** displays the installer path and hash. Only proceed if you trust the source. Windows security prompts remain separate. The app tries to host a compatible installer window and falls back to a separate window. Use **Pop out** to detach it.
+
+![Installation steps](installation.png)
+
+**Continue installation** reopens the installation steps after a restart or lets you select an existing installation. Finish Setup and any verification first. The launcher page requires the installed executable and MicrosoftGame.config. These checks identify the folder, not playability.
+
+![Launcher choices](launchers.png)
 
 ### Optional community launchers
 
-Selecting a package downloads a pinned Windows release into a separate folder under `Community Launchers` beside the extraction output. Review the [release URLs and hashes](releases.txt) before selecting. Files are checked against pinned SHA-256 values. No downloaded program is started automatically. Hashes do not guarantee safety or compatibility.
+Selecting a package downloads a pinned Windows release into a separate folder under `Community Launchers` beside the installation folder. Review the [release URLs and hashes](releases.txt) before selecting. Files are checked against pinned SHA-256 values. Launchers are never started automatically. Hashes do not guarantee safety or compatibility.
 
 - [VODKA](https://github.com/skuza-oss/vodka) uses the upstream portable package. Keep its two executables together outside your game directory. Choose your game folder on Play and check Runtimes.
 - [XSEmu](https://github.com/zortos293/XSEmu) preserves its original `XSEmuLauncher/bin` layout. Add your own game folder in the launcher.
@@ -62,7 +74,7 @@ The README hits badge counts requests for a [Hits](https://hits.sh/about/) image
 
 ### Build and test
 
-Run `./Build.ps1` in PowerShell on Windows x64. The build checks the WebView2 NuGet package hash before invoking the .NET Framework compiler. Run `./Test.ps1` with WinRAR on NTFS to exercise legacy partial detection, 50 saved parts, multipart extraction progress and a SHA-256 comparison. The test creates a temporary 2 GB file.
+Run `./Build.ps1` in PowerShell on Windows x64. The build checks the WebView2 NuGet package hash before invoking the .NET Framework compiler. Run `./Test.ps1` with WinRAR on NTFS to exercise legacy partial detection, 50 saved parts, multipart extraction progress a SHA-256 comparison, scoped cleanup, game detection and a local mock installer window. The test creates a temporary 2 GB file.
 
 Local settings, URLs, browser data, runtime libraries and logs are stored under `%LOCALAPPDATA%\GrandTransferAuto`. Keep that folder private. The EXE is unsigned. WebView2 license and notice files are embedded and unpacked with the runtime libraries.
 

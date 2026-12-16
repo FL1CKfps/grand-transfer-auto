@@ -35,7 +35,20 @@ partial class QueueWindow {
         finish.Controls.Add(extractionBar);
         extractionStatus=AddText("UnRAR is extracting and checking your files.",109,15,muted);
         extractionStatus.AutoSize=false;extractionStatus.Size=new Size(694,44);
-        AddText("Community launchers",157,21,Color.White);
+        AddText("Next    /    Installation",188,23,Color.White);
+        AddText("Keep the archive files until the extracted data passes its checks.",244,15,muted);
+        AddText("The installer needs additional space on the game drive.",278,15,muted);
+        AddText("Launchers become available after the game folder is detected.",312,15,muted);
+    }
+    void LauncherPage(){
+        finish.Controls.Clear();
+        Text=title+"   /   Launchers";
+        AddText("03    /    INSTALLED FILES DETECTED",20,14,mint);
+        AddText("Community launchers",48,28,Color.White);
+        var path=AddText(gameDir,102,15,muted);path.AutoSize=false;path.Size=new Size(498,55);
+        var copy=ActionButton("Copy game path",539,94,185);copy.Parent=finish;
+        copy.Click+=delegate{CopyLocation(gameDir);};
+        AddText("Check for a bundled launcher first. Additional packages are optional.",158,15,Color.White);
         AddText("Select a portable package to download and verify it in a separate folder.",190,15,muted);
         string[,] apps={
             {"Americas Launcher","isaac-btw/AmericasLauncher"},
@@ -49,7 +62,7 @@ partial class QueueWindow {
             {"VODKA","skuza-oss/vodka"},
             {"XSEmu","zortos293/XSEmu"}
         };
-        var info=AddText("Choose the installed game folder when your launcher asks for it.",469,15,mint);
+        var info=AddText("Use Copy game path when a launcher asks for the game folder.",469,15,mint);
         info.AutoSize=false;info.Size=new Size(696,42);
         int[] order={8,9,0,1,2,3,4,5,6,7};
         for(int row=0;row<order.Length;row++){
@@ -68,5 +81,7 @@ partial class QueueWindow {
         return item;
     }
 }
+
+
 
 

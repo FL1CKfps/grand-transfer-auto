@@ -10,6 +10,7 @@ partial class QueueWindow {
     bool placing;
     async Task Place(string name,string repository,int number,Label info){
         if(placing)return;
+        if(gameDir==null || GameDirectory(gameDir)!=gameDir || LauncherBase(gameDir,installRoot)!=launcherRoot){info.Text="Recheck the installed game folder.";return;}
         string[] rows;
         using(var reader=new StreamReader(typeof(QueueWindow).Assembly.GetManifestResourceStream("releases.txt")))
             rows=reader.ReadToEnd().Split(new[]{'\n','\r'},StringSplitOptions.RemoveEmptyEntries);
@@ -18,7 +19,7 @@ partial class QueueWindow {
         if(!uri.AbsoluteUri.StartsWith("https://github.com/"+repository+"/releases/download/",StringComparison.Ordinal)){
             info.Text="Package reference mismatch.";return;
         }
-        var folder=Path.Combine(Path.GetDirectoryName(output),"Community Launchers",name);
+        var folder=Path.Combine(launcherRoot,name);
         if(Directory.Exists(folder)){info.Text="Already present in "+folder;return;}
         var work=folder+".staging-"+Guid.NewGuid().ToString("N");
         placing=true;
@@ -51,3 +52,5 @@ partial class QueueWindow {
         finally{placing=false;}
     }
 }
+
+

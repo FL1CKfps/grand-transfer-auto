@@ -88,6 +88,8 @@ partial class QueueWindow : Form {
         Directory.Move(temp,output);
     }
     [STAThread] public static void Launch(string[] args) {
+#if TESTS
+        if(args.Length==1 && args[0]=="--mock-window"){MockWindow();return;}
         if(args.Length==2 && args[0]=="--test"){
             root=Path.GetDirectoryName(args[1]);listFile=Path.Combine(root,"parts.txt");settings=Path.Combine(root,"locations.txt");historyPath=Path.Combine(root,"History");
             if(ValidateList(defaultLinks).Length!=76 || defaultLinks.Distinct().Count()!=76)throw new Exception("Default queue failed");
@@ -109,15 +111,20 @@ partial class QueueWindow : Form {
             sample.BeginRecord();sample.received=123456;sample.SaveRecord("Paused");
             var saved=ReadRecord(sample.recordFile);
             if(saved.CurrentPart!=51 || saved.SavedBytes!=123456 || saved.Completed.Length!=50 || ValidateList(saved.Links).Length!=76)throw new Exception("History test failed");
+            InstallTests(folder,files);
+            HostTest();
             return;
         }
+#endif
         bool created;
-        using(var gate=new System.Threading.Mutex(true,"Local\\GrandTransferDashboard",out created)){
+        bool follow=args.Length==4 && args[0]=="--follow";
+        using(var gate=new System.Threading.Mutex(true,follow?"Local\\GrandTransferInstall":"Local\\GrandTransferDashboard",out created)){
             if(!created && !(args.Length==1 && (args[0]=="--preview" || args[0]=="--snapshot"))){MessageBox.Show("Grand Transfer Auto is already open.");return;}
             Directory.CreateDirectory(root);
             Application.EnableVisualStyles();
             try {
                 var app=new QueueWindow();
+                if(follow)app.Shown+=async delegate{await app.Follow(args[1],args[2],args[3]=="--reclaim");};
                 if(args.Length==1 && args[0]=="--snapshot"){app.BeginRecord();app.SaveRecord("Imported");return;}
                 if(args.Length==1 && args[0]=="--demo")app.Demo();
                 if(args.Length==1 && args[0]=="--preview"){
@@ -129,7 +136,11 @@ partial class QueueWindow : Form {
                         app.setup.DrawToBitmap(bitmap,new System.Drawing.Rectangle(0,0,760,554));
                         bitmap.Save("preview.png");
                         app.Demo();Application.DoEvents();app.dash.DrawToBitmap(bitmap,new System.Drawing.Rectangle(0,0,760,554));bitmap.Save("dashboard.png");
-                        app.extracting=true;app.FinishPage();app.ShowExtraction(43);Application.DoEvents();app.finish.DrawToBitmap(bitmap,new System.Drawing.Rectangle(0,0,760,554));bitmap.Save("launchers.png");
+                        app.extracting=true;app.FinishPage();app.ShowExtraction(43);Application.DoEvents();app.finish.DrawToBitmap(bitmap,new System.Drawing.Rectangle(0,0,760,554));bitmap.Save("extraction.png");
+                        app.extracting=false;app.InstallationPage();app.guide.Text="Installer files ready";app.installNote.Text="Data checks passed. Review the installer before launching.";app.extractionBar.Value=100;app.cleanup.Enabled=true;app.launch.Enabled=true;
+                        app.spaceNote.Text="Allow 209 GiB plus temporary space. Setup may also need space on the system drive.";
+                        app.finish.DrawToBitmap(bitmap,new System.Drawing.Rectangle(0,0,760,554));bitmap.Save("installation.png");
+                        app.gameDir=@"E:\Archives\Installed\game";app.LauncherPage();app.finish.DrawToBitmap(bitmap,new System.Drawing.Rectangle(0,0,760,554));bitmap.Save("launchers.png");
                     }
                     return;
                 }
@@ -242,8 +253,9 @@ partial class QueueWindow : Form {
             Status("UnRAR is extracting and checking your files.");
             var reporting=new Progress<int>(ShowExtraction);
             await Task.Run(()=>Extract(Path.Combine(parts,links[0].Split('#')[1]),output,((IProgress<int>)reporting).Report));
-            FinishExtraction(true);SaveRecord("Complete");
+            FinishExtraction(true);SaveRecord("Extracted");
             Status("Complete. Extracted to "+output);
+            if(links.SequenceEqual(defaultLinks))await PrepareInstallation(false);
         }catch(Exception ex){
 
             view.Visible=false;
@@ -253,3 +265,7 @@ partial class QueueWindow : Form {
         }finally{if(stopping)SaveRecord("Stopped");busy=false;extracting=false;pause.Enabled=false;if(stopping)Close();}
     }
 }
+
+
+
+

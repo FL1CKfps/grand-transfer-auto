@@ -149,7 +149,20 @@ partial class QueueWindow {
         capacity=Caption("",378,14,muted);
         capacity.MaximumSize=new Size(690,40);
         Caption("For 2,000 MiB volumes. Requires WinRAR and Edge WebView2.",420,14,muted);
-        start=ActionButton("Start transfer    →",34,454,690,true);
+        var existing=ActionButton("Continue installation",34,454,255);
+        existing.Click+=async delegate{
+            try{
+                parts=LocalPath(archives.Text.Trim());
+                output=Path.Combine(LocalPath(extracted.Text.Trim()),"Extracted");
+                if(!Directory.Exists(output)){
+                    using(var picker=new FolderBrowserDialog{Description="Select the extracted installer folder, or cancel to locate an installed game.",SelectedPath=Path.GetDirectoryName(output)}){
+                        if(picker.ShowDialog(this)==DialogResult.OK)output=picker.SelectedPath;
+                    }
+                }
+                await PrepareInstallation(false);
+            }catch(Exception ex){MessageBox.Show(ex.Message);}
+        };
+        start=ActionButton("Start transfer    →",303,454,421,true);
         start.Click+=delegate{
             CheckLocations();
             if(!start.Enabled)return;
@@ -175,7 +188,8 @@ partial class QueueWindow {
         if(links.Length>0 && Directory.Exists(nested) && Missing(links,nested).Length<totalParts)archives.Text=nested;
         CheckLocations();
         FormClosing+=delegate(object s,FormClosingEventArgs e){
-            if(placing){MessageBox.Show("Please wait for the launcher download to finish.");e.Cancel=true;}
+            if(installing || verifying){MessageBox.Show("Wait for verification or Setup to finish before closing.");e.Cancel=true;}
+            else if(placing){MessageBox.Show("Please wait for the launcher download to finish.");e.Cancel=true;}
             else if(extracting){MessageBox.Show("Extraction is in progress. Please wait.");e.Cancel=true;}
             else if(busy){
                 e.Cancel=MessageBox.Show("Stop the queue? Saved bytes will be kept.",title,MessageBoxButtons.YesNo)!=DialogResult.Yes;
@@ -187,3 +201,5 @@ partial class QueueWindow {
         };
     }
 }
+
+

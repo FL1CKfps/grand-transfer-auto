@@ -1,3 +1,4 @@
+param([switch]$Tests)
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
 $package='obj\webview.zip'
@@ -10,6 +11,7 @@ tar.exe -xf $package -C obj LICENSE.txt NOTICE.txt build/native/x64/WebView2Load
 if ($LASTEXITCODE) {throw 'SDK extraction failed'}
 $refs=foreach($dll in Get-ChildItem obj/lib/net462/*.dll){"/r:$($dll.FullName)"}
 $resources=foreach($file in Get-Item obj/lib/net462/*.dll,obj/build/native/x64/WebView2Loader.dll,obj/LICENSE.txt,obj/NOTICE.txt,releases.txt){"/resource:$($file.FullName),$($file.Name)"}
-$flags='/out:dist/GrandTransferAuto-1.3.2.exe'
-& "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /r:System.IO.Compression.FileSystem.dll /r:System.Web.Extensions.dll /nologo /optimize+ /target:winexe /win32icon:app.ico /resource:app.ico,app.ico /platform:x64 $flags @refs @resources Launcher.cs Setup.cs Queue.cs Transfer.cs Dashboard.cs Finish.cs Packages.cs History.cs DefaultQueue.cs
+$flags=@("/out:dist/GrandTransferAuto-1.4.0.exe")
+if($Tests){$flags=@("/define:TESTS","/out:obj/Checks.exe","InstallTests.cs")}
+& "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /r:System.IO.Compression.FileSystem.dll /r:System.Web.Extensions.dll /nologo /optimize+ /target:winexe /win32icon:app.ico /resource:app.ico,app.ico /platform:x64 @flags @refs @resources Launcher.cs Setup.cs Queue.cs Transfer.cs Dashboard.cs Finish.cs Packages.cs History.cs DefaultQueue.cs InstallFiles.cs Installation.cs WizardHost.cs Follow.cs
 if ($LASTEXITCODE) {throw 'Build failed'}
