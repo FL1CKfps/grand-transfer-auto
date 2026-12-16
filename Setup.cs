@@ -117,7 +117,12 @@ partial class QueueWindow {
         Caption("T R A N S F E R      +      W I N D O W S",22,13,pink,true);
         Caption(title,43,37,Color.White,true);
         Caption("Multipart RAR downloader   /   Windows x64",104,16,Color.White);
-        var listLabel=Caption("Sequential downloads    /    Automatic extraction",174,15,muted);
+        var listLabel=Caption("76 parts ready",174,15,muted);
+        var defaults=ActionButton("Default queue",248,162,173);
+        defaults.Click+=delegate{
+            links=ValidateList(defaultLinks);File.WriteAllLines(listFile,links);
+            listLabel.Text="76 parts ready";CheckLocations();
+        };
         var historyButton=ActionButton("History",433,162,120);
         historyButton.Click+=delegate{History(listLabel);};
         var import=ActionButton("Import links",565,162,159);
@@ -127,7 +132,7 @@ partial class QueueWindow {
                 try{
                     links=Manifest(dialog.FileName);
                     File.WriteAllLines(listFile,links);
-                    listLabel.Text=totalParts+" links loaded    /    Automatic extraction";
+                    listLabel.Text=links.SequenceEqual(defaultLinks)?"76 parts ready":totalParts+" links imported";
                     CheckLocations();
                 }catch(Exception ex){MessageBox.Show(ex.Message);}
             }
@@ -156,10 +161,10 @@ partial class QueueWindow {
         };
         Caption("Unofficial utility    /    Only download files you have permission to use.",515,13,muted);
         Caption("Built with ChatGPT",515,13,pink).Left=610;
-        links=new string[0];
+        links=ValidateList(defaultLinks);
         if(File.Exists(listFile)){
-            try{links=Manifest(listFile);listLabel.Text=totalParts+" links loaded    /    Automatic extraction";}
-            catch(Exception){listLabel.Text="Saved list is invalid. Import a new link list."; }
+            try{links=Manifest(listFile);listLabel.Text=links.SequenceEqual(defaultLinks)?"76 parts ready":totalParts+" links imported";}
+            catch(Exception){links=new string[0];listLabel.Text="Invalid list"; }
         }
         var nested=Path.Combine(archives.Text,"Parts");
         if(links.Length>0 && Directory.Exists(nested) && Missing(links,nested).Length<totalParts)archives.Text=nested;

@@ -1,8 +1,8 @@
 # Grand Transfer Auto
 
-A portable Windows x64 manager for sequential multipart RAR downloads from FuckingFast. Import your own links, keep archives on one drive and extract on another.
+A portable Windows x64 manager for sequential multipart RAR downloads with a built-in queue. Keep archives on one drive and extract on another.
 
-**[Download the Windows EXE](https://github.com/FL1CKfps/grand-transfer-auto/releases/download/v1.3.0/GrandTransferAuto-1.3.0.exe)** · [Release notes and SHA-256](https://github.com/FL1CKfps/grand-transfer-auto/releases/latest)
+**[Download the Windows EXE](https://github.com/FL1CKfps/grand-transfer-auto/releases/download/v1.3.1/GrandTransferAuto-1.3.1.exe)** · [Release notes and SHA-256](https://github.com/FL1CKfps/grand-transfer-auto/releases/latest)
 
 ![Transfer dashboard with speed history and per-volume progress](dashboard.png)
 
@@ -17,7 +17,7 @@ These local files contain URLs and paths in plain text. Keep them private. The p
 ## Start a queue
 
 1. Use Windows x64 with .NET Framework 4.8, [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) and current [WinRAR](https://www.rarlab.com/download.htm) installed under `C:\Program Files\WinRAR`.
-2. **Import links** reads a local text file with one URL per line. Use only files you have permission to download. The EXE contains no archive links.
+2. The **Default queue** has 76 parts ready to go. **Import links** is optional and reads a local text file with one URL per line. Use only files you have permission to download.
 3. Choose the parts folder and an extraction parent. The app creates a new `Extracted` directory and keeps the archives. Disk checks are estimates. Compressed archives can expand beyond the estimate.
 4. Start the transfer. If the host requires interaction, select **Verify**. Otherwise the browser stays hidden.
 
@@ -25,12 +25,7 @@ These local files contain URLs and paths in plain text. Keep them private. The p
 
 ### Supported format
 
-Currently supports 2–99 numbered volumes of 2,000 MiB each, with a final volume larger than 1 MiB and no more than 2,000 MiB. List URLs in order with matching archive names, two-digit part numbers, and 12-character lowercase alphanumeric host IDs. Example format with placeholder IDs:
-
-```text
-https://fuckingfast.co/aaaaaaaaaaaa#Sample.part01.rar
-https://fuckingfast.co/bbbbbbbbbbbb#Sample.part02.rar
-```
+Currently supports 2–99 numbered volumes of 2,000 MiB each, with a final volume larger than 1 MiB and no more than 2,000 MiB. List URLs in order with matching archive names, two-digit part numbers, and 12-character lowercase alphanumeric host IDs.
 
 ### Resume and extraction
 

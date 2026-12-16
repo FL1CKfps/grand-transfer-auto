@@ -34,7 +34,7 @@ partial class QueueWindow {
         if(File.Exists(recordFile)){
             try{created=ReadRecord(recordFile).CreatedUtc;}catch(Exception){}
         }
-        job=new Job {Name=links[0].Split('#')[1].Substring(0,links[0].Split('#')[1].Length-11),
+        job=new Job {Name=links.SequenceEqual(defaultLinks)?"Default queue":links[0].Split('#')[1].Substring(0,links[0].Split('#')[1].Length-11),
             Links=links,ArchiveFolder=parts,OutputFolder=output,CreatedUtc=created};
         var missing=Missing(links,parts);
         for(int i=0;i<links.Length;i++)finished[i]=!missing.Contains(i);
@@ -91,6 +91,7 @@ partial class QueueWindow {
                     try{
                         var j=ReadRecord(file);
                         DateTime updated;
+                        if(j!=null && j.Links!=null && j.Links.SequenceEqual(defaultLinks))j.Name="Default queue";
                         if(j!=null && j.Schema==1 && j.Completed!=null && j.Links!=null && j.Links.Length>=2 && DateTime.TryParse(j.UpdatedUtc,out updated))list.Items.Add(j);
                     }catch(Exception){}
                 }
@@ -114,5 +115,3 @@ partial class QueueWindow {
         }
     }
 }
-
-

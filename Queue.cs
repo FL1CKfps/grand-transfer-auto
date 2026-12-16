@@ -90,6 +90,7 @@ partial class QueueWindow : Form {
     [STAThread] public static void Launch(string[] args) {
         if(args.Length==2 && args[0]=="--test"){
             root=Path.GetDirectoryName(args[1]);listFile=Path.Combine(root,"parts.txt");settings=Path.Combine(root,"locations.txt");historyPath=Path.Combine(root,"History");
+            if(ValidateList(defaultLinks).Length!=76 || defaultLinks.Distinct().Count()!=76)throw new Exception("Default queue failed");
             var files=Manifest(Path.Combine(Path.GetDirectoryName(args[1]),"parts.txt"));
             string folder=Path.GetDirectoryName(args[1]);
             var testPath=Path.Combine(folder,"old.rar");
@@ -120,7 +121,7 @@ partial class QueueWindow : Form {
                 if(args.Length==1 && args[0]=="--snapshot"){app.BeginRecord();app.SaveRecord("Imported");return;}
                 if(args.Length==1 && args[0]=="--demo")app.Demo();
                 if(args.Length==1 && args[0]=="--preview"){
-                    totalParts=76;app.links=new string[0];app.archives.Text=@"E:\Archives\Parts";
+                    app.links=ValidateList(defaultLinks);app.archives.Text=@"E:\Archives\Parts";
                     app.extracted.Text=@"D:\Games";
                     using(var bitmap=new System.Drawing.Bitmap(760,554)){
                         app.capacity.Text="Sample queue    /    Choose an archive folder and extraction destination.";app.capacity.ForeColor=app.muted;app.start.Enabled=false;
@@ -142,6 +143,10 @@ partial class QueueWindow : Form {
         }
     }
     void Status(string s){
+        if(links!=null && links.SequenceEqual(defaultLinks)){
+            s=Regex.Replace(s,@"https?://\S+","the host");
+            foreach(var link in links)s=s.Replace(link.Split('#')[1],"archive volume");
+        }
         message=s;dash.Invalidate();
         if(extractionStatus!=null)extractionStatus.Text=s;
         File.AppendAllText(Path.Combine(root,"progress.log"),DateTime.Now+" "+s+Environment.NewLine);
